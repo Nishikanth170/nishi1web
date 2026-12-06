@@ -7,6 +7,12 @@ scroll-driven motion.
 > Computer Science & Intelligent Systems Engineer · Full-Stack Developer
 > Kukatpally, Hyderabad, India
 
+## Live
+
+- **Preview:** https://website-wlizkw.freebuff.site/
+- **GitHub Pages:** https://nishikanth170.github.io/nishi1web/ (built and published automatically by
+  `.github/workflows/pages.yml`)
+
 ## Pages
 
 | Page             | File              | What's on it                                                                       |
@@ -72,6 +78,13 @@ vite.config.js        Multi-page build input + dev server settings
 ## Deployment
 
 This repo holds the **source**, so the site needs a build step before it can be served. GitHub Pages
-pointed at the repo root will not render it (the pages reference `/src/...`). Build with
-`npm run build` and publish `dist/`, or add a GitHub Actions workflow that runs the build and
-deploys `dist/` to Pages.
+pointed at the repo root will not render it (the pages reference `/src/...`).
+
+`.github/workflows/pages.yml` does that build on every push to `main` and publishes `dist/`:
+
+1. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Push to `main` (or run the workflow manually from the **Actions** tab).
+3. The site appears at `https://nishikanth170.github.io/nishi1web/`.
+
+The workflow builds with `--base=/nishi1web/` because project pages are served from a subpath;
+local `npm run build` stays at `/` so `npm run preview` works at the root.
